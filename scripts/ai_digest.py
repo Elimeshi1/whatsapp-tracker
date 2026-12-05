@@ -124,6 +124,18 @@ Rules:
     "ref" update: ONE sentence saying only what is new in THIS build. Do not
       explain the known feature again — the reader already knows it.
   Base everything on the items; don't invent details they don't support.
+- Region / market: code names often reveal that a feature is limited to one
+  country or market even when its texts don't (indiaupi / upi = India,
+  brazil / pix = Brazil, indonesia, mexico, eu / dma = Europe, …). When the
+  items show such a limit, say so explicitly in the summary — for a new
+  feature and for a "ref" update alike (e.g. "only for WhatsApp Pay in India
+  (UPI)"). Never describe a region-limited feature as if it were for everyone.
+- "revised_summary": for a "ref" update only. When the new items change what
+  the known feature IS — its scope, the country/market it is limited to, who
+  can use it, or correct its description — give a full replacement
+  description of the known feature (same style as a new feature's summary),
+  so later readers see the corrected picture. Otherwise, and always for a new
+  feature, "".
 - "status": what this really is, using what you know about WhatsApp as it is
   publicly available today plus the evidence in the items:
     "new_unreleased" — a genuinely new feature, still in development and not yet
@@ -157,11 +169,12 @@ SCHEMA = {
                     "status": {"type": "string", "enum": ["new_unreleased", "existing_change",
                                                           "removal", "text_only"]},
                     "status_reason": {"type": "string"},
+                    "revised_summary": {"type": "string"},
                     "importance": {"type": "string", "enum": ["high", "medium", "low"]},
                     "items": {"type": "array", "items": {"type": "string"}},
                 },
                 "required": ["ref", "ref_title", "title", "summary", "status", "status_reason",
-                             "importance", "items"],
+                             "revised_summary", "importance", "items"],
                 "additionalProperties": False,
             },
         },
@@ -438,13 +451,17 @@ def classify(items: dict, ledger: dict) -> tuple:
             if ref in by_tmp:
                 by_tmp[ref]["items"] += ids
                 continue
+            revised = (f.get("revised_summary") or "").strip() if ref else ""
             if ref in by_ref:            # same known feature again
                 by_ref[ref]["items"] += ids
+                if revised:
+                    by_ref[ref]["revised_summary"] = revised
                 continue
             feat = {"ref": ref, "title": f["title"].strip(), "summary": f["summary"].strip(),
                     "status": f.get("status", "text_only"),
                     "status_reason": f.get("status_reason", "").strip(),
-                    "importance": f.get("importance", "low"), "items": ids}
+                    "importance": f.get("importance", "low"), "items": ids,
+                    "revised_summary": revised}
             features.append(feat)
             if ref:
                 by_ref[ref] = feat
@@ -518,6 +535,11 @@ def build_digest(runs: list, ledger: dict) -> dict:
                                        "first_seen": now, "versions": {}}
         entry = ledger["features"][fid]
         entry["last_seen"] = now
+        if is_update and f.get("revised_summary"):
+            # The new items change what the feature is (e.g. a country limit
+            # only visible in Android code names): keep the stored description
+            # correct, so later updates and readers don't repeat the old one.
+            entry["summary"] = f["revised_summary"]
         for i in f["items"]:
             ledger["items"][items[i]["key"]] = fid
             for p in items[i]["platforms"]:
