@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-08 04:24 UTC
+
+- android v2.26.48.75: 4 new screens, 31 new classes, 62 new texts — [report](reports/android/2026-12-08_v2.26.48.75.md)
+
 ## 2026-12-04 20:56 UTC
 
 - android v2.26.48.71: 23 new classes, 5 new texts, 1 reworded, 2 removed — [report](reports/android/2026-12-04_v2.26.48.71.md)
