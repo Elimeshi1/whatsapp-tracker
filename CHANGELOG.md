@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-11 23:32 UTC
+
+- android v2.26.49.75: 7 new classes, 15 new texts, 2 reworded, 5 removed — [report](reports/android/2026-12-11_v2.26.49.75.md)
+- mac v26.49.22: 58 new texts, 6 reworded, 8 removed — [report](reports/mac/2026-12-11_v26.49.22.md)
+
 ## 2026-12-11 05:53 UTC
 
 - android v2.26.49.70: 18 new screens, 208 new classes, 590 new texts, 44 reworded, 119 removed — [report](reports/android/2026-12-11_v2.26.49.70.md)
