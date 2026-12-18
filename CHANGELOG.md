@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-18 22:00 UTC
+
+- android v2.27.1.71: 3 new classes, 2 new texts — [report](reports/android/2026-12-18_v2.27.1.71.md)
+
 ## 2026-12-18 00:40 UTC
 
 - android v2.27.1.70: 10 new screens, 653 new classes, 290 new texts, 22 reworded, 53 removed — [report](reports/android/2026-12-18_v2.27.1.70.md)
